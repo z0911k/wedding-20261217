@@ -1,0 +1,1637 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>我们领证啦 · 曹玺 ♥ 关盈鑫 · 2026.12.17</title>
+  <meta name="description" content="今日宜官宣！曹玺 ♥ 关盈鑫于 2026 年 12 月 17 日正式领证，喜乐有分享，共度日月长。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="我们领证啦 · 曹玺 ♥ 关盈鑫" />
+  <meta property="og:description" content="2026.12.17 今日宜官宣，喜乐有分享，共度日月长。" />
+  <meta property="og:image" content="https://z0911k.github.io/wedding-20261217/assets/photo-frame.jpg" />
+  <style>
+    :root {
+      --crimson-deep: #5a0b0e;
+      --crimson: #8b1318;
+      --crimson-bright: #a81c22;
+      --gold: #d4af63;
+      --gold-light: #f0d799;
+      --gold-dark: #9f7932;
+      --paper: #faf4ea;
+      --paper-warm: #f3e8d5;
+      --ink: #2d1812;
+      --ink-soft: #6e4a3e;
+      --shadow-card: 0 22px 50px rgba(34, 4, 6, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: 'Noto Serif SC', 'Songti SC', 'STSong', 'PingFang SC', serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 20% 15%, rgba(182, 34, 40, 0.35), transparent 45%),
+        radial-gradient(circle at 80% 75%, rgba(212, 175, 99, 0.14), transparent 45%),
+        linear-gradient(160deg, #4b080b 0%, #720f14 48%, #47070a 100%);
+      background-attachment: fixed;
+      overflow-x: hidden;
+      display: flex;
+      justify-content: center;
+      padding: 0;
+    }
+
+    /* 背景暗纹 */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.08;
+      background-image:
+        radial-gradient(var(--gold-light) 0.75px, transparent 0.75px),
+        radial-gradient(var(--gold-light) 0.75px, transparent 0.75px);
+      background-size: 28px 28px;
+      background-position: 0 0, 14px 14px;
+      z-index: 0;
+    }
+
+    /* 飘落喜气画布 */
+    #petal-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 40;
+    }
+
+    /* 开屏喜帖封套 */
+    .envelope-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background:
+        radial-gradient(circle at 50% 35%, rgba(168, 28, 34, 0.6), rgba(52, 5, 8, 0.96)),
+        #48070a;
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.85s ease;
+    }
+
+    .envelope-overlay.opened {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .envelope-card {
+      position: relative;
+      width: 100%;
+      max-width: 370px;
+      padding: 44px 28px 36px;
+      text-align: center;
+      color: var(--gold-light);
+      background: linear-gradient(165deg, #98161b 0%, #6d0d11 100%);
+      border: 1.5px solid rgba(212, 175, 99, 0.65);
+      border-radius: 14px;
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.55), inset 0 0 0 8px rgba(212, 175, 99, 0.12);
+      transform: translateY(0) scale(1);
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .envelope-overlay.opened .envelope-card {
+      transform: translateY(-28px) scale(1.04);
+    }
+
+    .envelope-corner {
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      border-color: var(--gold);
+      border-style: solid;
+      opacity: 0.85;
+    }
+    .envelope-corner.tl { top: 14px; left: 14px; border-width: 2px 0 0 2px; }
+    .envelope-corner.tr { top: 14px; right: 14px; border-width: 2px 2px 0 0; }
+    .envelope-corner.bl { bottom: 14px; left: 14px; border-width: 0 0 2px 2px; }
+    .envelope-corner.br { bottom: 14px; right: 14px; border-width: 0 2px 2px 0; }
+
+    .envelope-subtitle {
+      font-size: 12px;
+      letter-spacing: 0.35em;
+      color: rgba(240, 215, 153, 0.8);
+      margin-bottom: 18px;
+    }
+
+    .envelope-xi {
+      width: 82px;
+      height: 82px;
+      margin: 0 auto 20px;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 40px;
+      font-weight: 700;
+      color: var(--gold-light);
+      background: radial-gradient(circle, rgba(212, 175, 99, 0.18), rgba(90, 11, 14, 0.45));
+      box-shadow: 0 0 0 6px rgba(212, 175, 99, 0.1), 0 8px 24px rgba(0, 0, 0, 0.3);
+      animation: pulseGlow 2.4s ease-in-out infinite;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 0 6px rgba(212, 175, 99, 0.1), 0 8px 24px rgba(0, 0, 0, 0.3); }
+      50% { box-shadow: 0 0 0 11px rgba(212, 175, 99, 0.22), 0 10px 30px rgba(212, 175, 99, 0.2); }
+    }
+
+    .envelope-names {
+      font-size: 26px;
+      letter-spacing: 0.2em;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    .envelope-date {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 18px;
+      letter-spacing: 0.22em;
+      color: var(--gold);
+      margin-bottom: 28px;
+    }
+
+    .open-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 34px;
+      border-radius: 999px;
+      border: 1px solid var(--gold-light);
+      background: linear-gradient(135deg, #e5c478 0%, #c69a45 100%);
+      color: #4d0a0d;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      cursor: pointer;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .open-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .open-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* 主容器（移动端优先，桌面端居中如精致喜帖） */
+    .page-shell {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 460px;
+      min-height: 100vh;
+      padding: 20px 16px 64px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    /* 顶部精致小标 */
+    .top-ribbon {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--gold-light);
+      font-size: 12px;
+      letter-spacing: 0.2em;
+      padding: 4px 6px 0;
+      opacity: 0.9;
+    }
+
+    .top-ribbon .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(212, 175, 99, 0.45);
+      background: rgba(90, 11, 14, 0.45);
+      font-size: 11px;
+    }
+
+    /* ============ 第一幕：日历官宣主视觉 ============ */
+    .calendar-hero {
+      position: relative;
+      margin-top: 4px;
+      filter: drop-shadow(0 24px 38px rgba(30, 3, 5, 0.55));
+    }
+
+    .calendar-header-bar {
+      position: relative;
+      height: 54px;
+      background: linear-gradient(180deg, #b82128 0%, #8e1419 100%);
+      border-radius: 10px 10px 0 0;
+      border: 1px solid rgba(212, 175, 99, 0.45);
+      border-bottom: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      color: var(--gold-light);
+      letter-spacing: 0.28em;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .calendar-hole {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #fff7e2, #d8b97a);
+      box-shadow: inset 0 2px 4px rgba(80, 10, 12, 0.45), 0 0 0 3px rgba(212, 175, 99, 0.25);
+    }
+    .calendar-hole.left { left: 26px; }
+    .calendar-hole.right { right: 26px; }
+
+    .calendar-sheet {
+      position: relative;
+      background:
+        linear-gradient(180deg, #fcf8f0 0%, #f7efe0 78%, #efe2cb 100%);
+      padding: 24px 20px 26px;
+      border-radius: 0 0 8px 8px;
+      border: 1px solid rgba(212, 175, 99, 0.35);
+      border-top: 2px dashed rgba(139, 19, 24, 0.22);
+      overflow: hidden;
+    }
+
+    /* 纸张底部的层叠感 */
+    .calendar-hero::after {
+      content: "";
+      display: block;
+      height: 10px;
+      margin: 0 8px;
+      background: repeating-linear-gradient(
+        180deg,
+        #e5d6bd 0px,
+        #e5d6bd 2px,
+        #f5ead7 2px,
+        #f5ead7 4px
+      );
+      border-radius: 0 0 6px 6px;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.25);
+    }
+
+    .cal-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .cal-title-main {
+      font-size: 32px;
+      line-height: 1.1;
+      color: var(--crimson);
+      letter-spacing: 0.08em;
+      font-weight: 700;
+    }
+
+    .cal-title-en {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      color: #8f3a36;
+      margin-top: 6px;
+      font-weight: 600;
+    }
+
+    .cal-note {
+      text-align: right;
+      font-size: 11.5px;
+      line-height: 1.75;
+      color: #7d2525;
+      padding-top: 3px;
+      flex-shrink: 0;
+    }
+
+    .hero-photo-frame {
+      position: relative;
+      border-radius: 4px;
+      overflow: hidden;
+      background: #7c0d11;
+      padding: 6px;
+      box-shadow: 0 12px 26px rgba(90, 11, 14, 0.22);
+      cursor: zoom-in;
+    }
+
+    .hero-photo-frame::after {
+      content: "";
+      position: absolute;
+      inset: 11px;
+      border: 1px solid rgba(240, 215, 153, 0.55);
+      pointer-events: none;
+    }
+
+    .hero-photo-frame img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 3 / 2;
+      object-fit: cover;
+      object-position: center 22%;
+      border-radius: 2px;
+      transition: transform 0.6s ease;
+    }
+
+    .hero-photo-frame:hover img {
+      transform: scale(1.025);
+    }
+
+    .cal-calligraphy {
+      font-family: 'Ma Shan Zheng', 'Kaiti SC', 'STKaiti', cursive;
+      font-size: 40px;
+      color: var(--crimson);
+      text-align: right;
+      margin: 18px 4px 4px;
+      letter-spacing: 0.06em;
+      line-height: 1.15;
+    }
+
+    .cal-poetic {
+      text-align: right;
+      font-size: 13px;
+      letter-spacing: 0.18em;
+      color: #8d3030;
+      margin-right: 4px;
+    }
+
+    .cal-poetic-en {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      text-align: right;
+      font-size: 18px;
+      color: rgba(139, 19, 24, 0.42);
+      margin-top: -2px;
+      margin-right: 6px;
+    }
+
+    .cal-bottom-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(139, 19, 24, 0.12);
+    }
+
+    .yi-stamp {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      color: var(--crimson);
+    }
+
+    .yi-circle {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1.5px solid var(--crimson);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .yi-text {
+      font-size: 11px;
+      line-height: 1.35;
+      letter-spacing: 0.12em;
+      text-align: center;
+    }
+
+    .cal-date-box {
+      text-align: right;
+    }
+
+    .cal-date-label {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 24px;
+      color: var(--crimson);
+      line-height: 1;
+    }
+
+    .cal-date-value {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--crimson-deep);
+      margin-top: 4px;
+    }
+
+    .cal-date-sub {
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      color: var(--ink-soft);
+      margin-top: 2px;
+    }
+
+    /* 装饰浮雕双喜贴纸 */
+    .floating-xi-badge {
+      position: absolute;
+      left: -10px;
+      bottom: 84px;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #c6232a, #8b1318);
+      color: var(--gold-light);
+      border: 2px solid rgba(240, 215, 153, 0.75);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      font-weight: 700;
+      box-shadow: 0 8px 18px rgba(90, 11, 14, 0.35);
+      transform: rotate(-12deg);
+      z-index: 2;
+    }
+
+    /* ============ 通用新中式卡片 ============ */
+    .card {
+      position: relative;
+      background: linear-gradient(180deg, rgba(250, 244, 234, 0.98) 0%, rgba(243, 232, 213, 0.98) 100%);
+      border-radius: 14px;
+      padding: 26px 20px;
+      border: 1px solid rgba(212, 175, 99, 0.55);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+    }
+
+    .card-red {
+      background: linear-gradient(160deg, #8e151a 0%, #640c10 100%);
+      color: var(--gold-light);
+      border: 1px solid rgba(212, 175, 99, 0.6);
+    }
+
+    .section-heading {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .section-heading .en {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 12px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      margin-bottom: 4px;
+    }
+
+    .card-red .section-heading .en {
+      color: rgba(240, 215, 153, 0.72);
+    }
+
+    .section-heading h2 {
+      font-size: 21px;
+      letter-spacing: 0.2em;
+      font-weight: 700;
+      color: var(--crimson);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .card-red .section-heading h2 {
+      color: var(--gold-light);
+    }
+
+    .section-heading h2::before,
+    .section-heading h2::after {
+      content: "";
+      width: 22px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold));
+    }
+    .section-heading h2::after {
+      background: linear-gradient(270deg, transparent, var(--gold));
+    }
+
+    /* ============ 第二幕：新人名帖 & 实时计时 ============ */
+    .couple-names-row {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 10px;
+      padding: 16px 8px;
+      border-top: 1px solid rgba(212, 175, 99, 0.32);
+      border-bottom: 1px solid rgba(212, 175, 99, 0.32);
+      margin-bottom: 18px;
+    }
+
+    .person-box {
+      text-align: center;
+    }
+
+    .person-role {
+      font-size: 11px;
+      letter-spacing: 0.28em;
+      color: rgba(240, 215, 153, 0.78);
+      margin-bottom: 6px;
+    }
+
+    .person-name {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      color: #fff3d6;
+    }
+
+    .center-xi {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--gold-light);
+      background: rgba(212, 175, 99, 0.12);
+    }
+
+    .countdown-label {
+      text-align: center;
+      font-size: 13px;
+      letter-spacing: 0.16em;
+      color: rgba(255, 243, 214, 0.9);
+      margin-bottom: 14px;
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .time-cell {
+      background: rgba(45, 5, 8, 0.42);
+      border: 1px solid rgba(212, 175, 99, 0.38);
+      border-radius: 10px;
+      padding: 12px 6px 10px;
+      text-align: center;
+    }
+
+    .time-num {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 30px;
+      font-weight: 600;
+      line-height: 1;
+      color: #fff3d6;
+    }
+
+    .time-unit {
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      color: var(--gold);
+      margin-top: 6px;
+    }
+
+    .vow-quote {
+      margin-top: 18px;
+      text-align: center;
+      font-size: 13px;
+      line-height: 1.9;
+      letter-spacing: 0.12em;
+      color: rgba(255, 243, 214, 0.85);
+    }
+
+    /* ============ 第三幕：红底官宣画册 ============ */
+    .gallery-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .photo-card {
+      background: #fffdf8;
+      border-radius: 10px;
+      padding: 10px 10px 14px;
+      border: 1px solid rgba(212, 175, 99, 0.4);
+      box-shadow: 0 10px 24px rgba(70, 20, 15, 0.1);
+      cursor: zoom-in;
+      transition: transform 0.3s ease;
+    }
+
+    .photo-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .photo-card img {
+      display: block;
+      width: 100%;
+      border-radius: 6px;
+      object-fit: cover;
+    }
+
+    .photo-caption {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 12px;
+      padding: 0 4px;
+    }
+
+    .photo-caption-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--crimson);
+      letter-spacing: 0.12em;
+    }
+
+    .photo-caption-tag {
+      font-size: 11px;
+      color: var(--gold-dark);
+      letter-spacing: 0.14em;
+    }
+
+    .poem-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-top: 4px;
+      padding: 14px 8px;
+      border-radius: 10px;
+      background: rgba(139, 19, 24, 0.06);
+      border: 1px dashed rgba(139, 19, 24, 0.25);
+      text-align: center;
+    }
+
+    .poem-item {
+      font-size: 13px;
+      color: var(--crimson);
+      letter-spacing: 0.12em;
+      font-weight: 600;
+    }
+
+    .poem-item span {
+      display: block;
+      font-size: 10px;
+      color: var(--ink-soft);
+      font-weight: 400;
+      margin-top: 3px;
+      letter-spacing: 0.08em;
+    }
+
+    /* ============ 第四幕：互动红本本结婚证 ============ */
+    .cert-wrapper {
+      perspective: 1100px;
+      cursor: pointer;
+    }
+
+    .cert-book {
+      position: relative;
+      width: 100%;
+      min-height: 235px;
+      transform-style: preserve-3d;
+      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .cert-wrapper.flipped .cert-book {
+      transform: rotateY(180deg);
+    }
+
+    .cert-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      border-radius: 12px;
+      padding: 24px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .cert-front {
+      background:
+        radial-gradient(circle at 50% 35%, #a81c22 0%, #7d1015 65%, #5c0a0e 100%);
+      border: 2px solid var(--gold);
+      box-shadow: inset 0 0 0 6px rgba(212, 175, 99, 0.18), 0 14px 28px rgba(90, 11, 14, 0.35);
+      color: var(--gold-light);
+      text-align: center;
+    }
+
+    .cert-emblem {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      margin-bottom: 14px;
+      background: rgba(212, 175, 99, 0.12);
+    }
+
+    .cert-front-title {
+      font-size: 28px;
+      letter-spacing: 0.45em;
+      padding-left: 0.45em;
+      font-weight: 700;
+      color: #f6df9e;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+    }
+
+    .cert-front-sub {
+      margin-top: 10px;
+      font-size: 11px;
+      letter-spacing: 0.24em;
+      color: rgba(240, 215, 153, 0.8);
+    }
+
+    .cert-tap-hint {
+      margin-top: 18px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(240, 215, 153, 0.45);
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      color: var(--gold-light);
+      background: rgba(0, 0, 0, 0.18);
+    }
+
+    .cert-back {
+      transform: rotateY(180deg);
+      background: linear-gradient(180deg, #fffaf0 0%, #f5e9d2 100%);
+      border: 2px solid var(--crimson);
+      box-shadow: inset 0 0 0 5px rgba(139, 19, 24, 0.1);
+      align-items: stretch;
+      justify-content: space-between;
+      text-align: left;
+    }
+
+    .cert-back-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(139, 19, 24, 0.2);
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+    }
+
+    .cert-back-header span {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--crimson);
+      letter-spacing: 0.18em;
+    }
+
+    .cert-seal {
+      padding: 2px 8px;
+      border: 1.5px solid var(--crimson);
+      border-radius: 4px;
+      font-size: 10px;
+      color: var(--crimson);
+      font-weight: 700;
+      transform: rotate(-5deg);
+    }
+
+    .cert-rows {
+      display: grid;
+      gap: 8px;
+      font-size: 13px;
+    }
+
+    .cert-row {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px dashed rgba(139, 19, 24, 0.15);
+      padding-bottom: 5px;
+    }
+
+    .cert-row .k {
+      color: var(--ink-soft);
+      letter-spacing: 0.1em;
+    }
+
+    .cert-row .v {
+      color: var(--crimson-deep);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+    }
+
+    .cert-back-foot {
+      margin-top: 10px;
+      text-align: center;
+      font-size: 11px;
+      color: var(--gold-dark);
+      letter-spacing: 0.16em;
+    }
+
+    /* ============ 第五幕：亲友送祝福 ============ */
+    .cheer-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(139, 19, 24, 0.09), rgba(212, 175, 99, 0.16));
+      border: 1px solid rgba(212, 175, 99, 0.45);
+      margin-bottom: 16px;
+    }
+
+    .cheer-info {
+      font-size: 12.5px;
+      color: var(--ink);
+      line-height: 1.5;
+    }
+
+    .cheer-count {
+      color: var(--crimson);
+      font-weight: 700;
+      font-size: 16px;
+    }
+
+    .cheer-btn {
+      flex-shrink: 0;
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, #b82128 0%, #861217 100%);
+      color: var(--gold-light);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      cursor: pointer;
+      box-shadow: 0 6px 14px rgba(139, 19, 24, 0.3);
+      transition: transform 0.2s ease;
+    }
+
+    .cheer-btn:active {
+      transform: scale(0.94);
+    }
+
+    .quick-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .quick-tag {
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(139, 19, 24, 0.25);
+      background: #fffaf2;
+      color: var(--crimson);
+      font-family: inherit;
+      font-size: 12px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .quick-tag:hover {
+      background: var(--crimson);
+      color: var(--gold-light);
+      border-color: var(--crimson);
+    }
+
+    .wish-form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .wish-input-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .wish-input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(139, 19, 24, 0.22);
+      background: #fffdf9;
+      font-family: inherit;
+      font-size: 13px;
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .wish-input:focus {
+      border-color: var(--crimson);
+    }
+
+    .wish-submit {
+      padding: 10px 18px;
+      border-radius: 8px;
+      border: 1px solid var(--gold-dark);
+      background: linear-gradient(135deg, #d8b263 0%, #b88c38 100%);
+      color: #46090c;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .wish-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 240px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .wish-item {
+      background: #fffdf8;
+      border-left: 3px solid var(--crimson);
+      border-radius: 0 8px 8px 0;
+      padding: 10px 12px;
+      box-shadow: 0 3px 10px rgba(90, 11, 14, 0.06);
+      animation: fadeSlideUp 0.4s ease;
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .wish-item-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      margin-bottom: 4px;
+    }
+
+    .wish-author {
+      font-weight: 700;
+      color: var(--crimson);
+    }
+
+    .wish-time {
+      color: var(--ink-soft);
+      font-size: 11px;
+    }
+
+    .wish-text {
+      font-size: 13px;
+      color: var(--ink);
+      line-height: 1.6;
+    }
+
+    /* ============ 页脚 ============ */
+    .footer-sign {
+      text-align: center;
+      color: rgba(240, 215, 153, 0.85);
+      padding: 12px 0 8px;
+    }
+
+    .footer-xi {
+      font-size: 28px;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    .footer-names {
+      font-size: 15px;
+      letter-spacing: 0.25em;
+      margin-bottom: 6px;
+    }
+
+    .footer-note {
+      font-size: 11.5px;
+      letter-spacing: 0.18em;
+      opacity: 0.72;
+    }
+
+    /* 悬浮工具按钮 */
+    .fab-group {
+      position: fixed;
+      right: 16px;
+      bottom: 20px;
+      z-index: 60;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .fab-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid rgba(240, 215, 153, 0.7);
+      background: rgba(98, 12, 16, 0.88);
+      color: var(--gold-light);
+      font-size: 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+      backdrop-filter: blur(6px);
+      transition: transform 0.2s ease;
+    }
+
+    .fab-btn:hover {
+      transform: scale(1.08);
+    }
+
+    /* 全屏图片灯箱 */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(20, 3, 4, 0.92);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.28s ease, visibility 0.28s ease;
+    }
+
+    .lightbox.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .lightbox img {
+      max-width: 100%;
+      max-height: 88vh;
+      border-radius: 8px;
+      border: 2px solid rgba(212, 175, 99, 0.65);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+    }
+
+    .lightbox-close {
+      position: fixed;
+      top: 18px;
+      right: 18px;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(240, 215, 153, 0.6);
+      background: rgba(90, 11, 14, 0.85);
+      color: var(--gold-light);
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    /* 滚动渐入 */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <canvas id="petal-canvas"></canvas>
+
+  <!-- 开屏红金喜帖封套 -->
+  <div class="envelope-overlay" id="envelopeOverlay">
+    <div class="envelope-card">
+      <span class="envelope-corner tl"></span>
+      <span class="envelope-corner tr"></span>
+      <span class="envelope-corner bl"></span>
+      <span class="envelope-corner br"></span>
+      <div class="envelope-subtitle">良辰已定 · 敬启佳音</div>
+      <div class="envelope-xi">囍</div>
+      <div class="envelope-names">曹玺 ♥ 关盈鑫</div>
+      <div class="envelope-date">2026 . 12 . 17</div>
+      <button class="open-btn" id="openEnvelopeBtn" type="button">拆启喜讯</button>
+    </div>
+  </div>
+
+  <!-- 主内容 -->
+  <main class="page-shell">
+    <div class="top-ribbon">
+      <span>良辰吉日 · 官宣喜讯</span>
+      <span class="badge-pill">囍 2026.12.17</span>
+    </div>
+
+    <!-- 第一幕：新中式日历官宣主视觉 -->
+    <section class="calendar-hero reveal visible">
+      <div class="calendar-header-bar">
+        <span class="calendar-hole left"></span>
+        <span>囍 · 佳偶天成 · 囍</span>
+        <span class="calendar-hole right"></span>
+      </div>
+      <div class="calendar-sheet">
+        <div class="cal-top-row">
+          <div>
+            <h1 class="cal-title-main">今日宜官宣</h1>
+            <div class="cal-title-en">WE'RE GETTING MARRIED.</div>
+          </div>
+          <div class="cal-note">
+            插播一条恋爱资讯<br />
+            携家属向朋友圈官宣
+          </div>
+        </div>
+
+        <div class="hero-photo-frame" data-lightbox="assets/photo-frame.jpg">
+          <img src="assets/photo-frame.jpg" alt="曹玺与关盈鑫手持相框领证合照" />
+        </div>
+
+        <div class="floating-xi-badge" aria-hidden="true">囍</div>
+
+        <div class="cal-calligraphy">我们领证啦</div>
+        <div class="cal-poetic">喜乐有分享，共度日月长</div>
+        <div class="cal-poetic-en">Love is Sweet</div>
+
+        <div class="cal-bottom-row">
+          <div class="yi-stamp">
+            <div class="yi-circle">宜</div>
+            <div class="yi-text">喜结<br />良缘</div>
+          </div>
+          <div class="cal-date-box">
+            <div class="cal-date-label">Date.</div>
+            <div class="cal-date-value">2026.12.17</div>
+            <div class="cal-date-sub">星期四 · 正式持证上岗</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 第二幕：新人名帖 & 实时吉日计时 -->
+    <section class="card card-red reveal">
+      <div class="section-heading">
+        <div class="en">Forever Begins</div>
+        <h2>两姓联姻</h2>
+      </div>
+
+      <div class="couple-names-row">
+        <div class="person-box">
+          <div class="person-role">新 郎 · GROOM</div>
+          <div class="person-name">曹玺</div>
+        </div>
+        <div class="center-xi">囍</div>
+        <div class="person-box">
+          <div class="person-role">新 娘 · BRIDE</div>
+          <div class="person-name">关盈鑫</div>
+        </div>
+      </div>
+
+      <div class="countdown-label" id="countdownLabel">距离领证吉日（2026年12月17日）还有</div>
+      <div class="countdown-grid">
+        <div class="time-cell">
+          <div class="time-num" id="cdDays">00</div>
+          <div class="time-unit">天</div>
+        </div>
+        <div class="time-cell">
+          <div class="time-num" id="cdHours">00</div>
+          <div class="time-unit">时</div>
+        </div>
+        <div class="time-cell">
+          <div class="time-num" id="cdMins">00</div>
+          <div class="time-unit">分</div>
+        </div>
+        <div class="time-cell">
+          <div class="time-num" id="cdSecs">00</div>
+          <div class="time-unit">秒</div>
+        </div>
+      </div>
+
+      <p class="vow-quote">
+        从此屋檐共听雨，三餐四季皆是你。<br />
+        始于初见，止于终老，往后余生，请多指教。
+      </p>
+    </section>
+
+    <!-- 第三幕：官宣画册 -->
+    <section class="card reveal">
+      <div class="section-heading">
+        <div class="en">Sweet Moments</div>
+        <h2>喜照珍藏</h2>
+      </div>
+
+      <div class="gallery-stack">
+        <div class="photo-card" data-lightbox="assets/photo-classic.jpg">
+          <img src="assets/photo-classic.jpg" alt="曹玺与关盈鑫红底标准领证照" />
+          <div class="photo-caption">
+            <span class="photo-caption-title">红底定格 · 合法夫妻</span>
+            <span class="photo-caption-tag">2026.12.17</span>
+          </div>
+        </div>
+
+        <div class="poem-strip">
+          <div class="poem-item">一纸婚书<span>白首之约</span></div>
+          <div class="poem-item">两姓联姻<span>喜结连理</span></div>
+          <div class="poem-item">三生有幸<span>满心欢喜</span></div>
+          <div class="poem-item">四季与你<span>岁岁年年</span></div>
+        </div>
+
+        <div class="photo-card" data-lightbox="assets/photo-letter.jpg">
+          <img src="assets/photo-letter.jpg" alt="Happy Wedding 浪漫情书海报" />
+          <div class="photo-caption">
+            <span class="photo-caption-title">情书为证 · 爱意长明</span>
+            <span class="photo-caption-tag">点击查看大图</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 第四幕：互动红本本结婚证 -->
+    <section class="card reveal">
+      <div class="section-heading">
+        <div class="en">Marriage Certificate</div>
+        <h2>持证上岗</h2>
+      </div>
+
+      <div class="cert-wrapper" id="certWrapper" role="button" tabindex="0" aria-label="点击翻开结婚证">
+        <div class="cert-book">
+          <div class="cert-face cert-front">
+            <div class="cert-emblem">囍</div>
+            <div class="cert-front-title">结婚证</div>
+            <div class="cert-front-sub">MARRIAGE CERTIFICATE · 2026</div>
+            <div class="cert-tap-hint">轻触翻开红本本</div>
+          </div>
+          <div class="cert-face cert-back">
+            <div class="cert-back-header">
+              <span>合法夫妻专属档案</span>
+              <span class="cert-seal">已盖章生效</span>
+            </div>
+            <div class="cert-rows">
+              <div class="cert-row"><span class="k">新郎</span><span class="v">曹玺</span></div>
+              <div class="cert-row"><span class="k">新娘</span><span class="v">关盈鑫</span></div>
+              <div class="cert-row"><span class="k">登记日期</span><span class="v">2026 年 12 月 17 日</span></div>
+              <div class="cert-row"><span class="k">有效期限</span><span class="v">永久有效 · 一生一世</span></div>
+            </div>
+            <div class="cert-back-foot">再次轻触合上红本本</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 第五幕：亲友送祝福 -->
+    <section class="card reveal">
+      <div class="section-heading">
+        <div class="en">Warm Wishes</div>
+        <h2>亲友贺喜</h2>
+      </div>
+
+      <div class="cheer-bar">
+        <div class="cheer-info">
+          已收到 <span class="cheer-count" id="cheerCount">1314</span> 份囍气祝福
+        </div>
+        <button class="cheer-btn" id="cheerBtn" type="button">囍 送上祝福</button>
+      </div>
+
+      <div class="quick-tags" id="quickTags">
+        <button class="quick-tag" type="button" data-wish="恭喜曹玺和关盈鑫喜结良缘，百年好合！">百年好合</button>
+        <button class="quick-tag" type="button" data-wish="新婚快乐！郎才女貌，甜甜蜜蜜一辈子！">新婚快乐</button>
+        <button class="quick-tag" type="button" data-wish="正式持证上岗啦，祝你们白头偕老，永浴爱河！">白头偕老</button>
+        <button class="quick-tag" type="button" data-wish="喜乐有分享，共度日月长，一直幸福下去呀！">永浴爱河</button>
+      </div>
+
+      <form class="wish-form" id="wishForm">
+        <input class="wish-input" id="wishName" type="text" maxlength="16" placeholder="你的称呼（选填，默认：亲友）" />
+        <div class="wish-input-row">
+          <input class="wish-input" id="wishContent" type="text" maxlength="80" placeholder="写下给曹玺 & 关盈鑫的领证祝福..." required />
+          <button class="wish-submit" type="submit">发送</button>
+        </div>
+      </form>
+
+      <div class="wish-list" id="wishList"></div>
+    </section>
+
+    <!-- 底部落款 -->
+    <footer class="footer-sign reveal">
+      <div class="footer-xi">囍</div>
+      <div class="footer-names">曹玺 ♥ 关盈鑫</div>
+      <div class="footer-note">2026.12.17 · 良辰美景，与子偕老</div>
+    </footer>
+  </main>
+
+  <!-- 悬浮小按钮 -->
+  <div class="fab-group">
+    <button class="fab-btn" id="togglePetalsBtn" type="button" title="切换喜气花瓣">✿</button>
+    <button class="fab-btn" id="scrollTopBtn" type="button" title="回到顶部">↑</button>
+  </div>
+
+  <!-- 图片放大灯箱 -->
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox-close" id="lightboxClose" type="button" aria-label="关闭大图">×</button>
+    <img id="lightboxImg" src="" alt="大图预览" />
+  </div>
+
+  <script>
+    // 1. 开屏封套拆启
+    const envelopeOverlay = document.getElementById('envelopeOverlay');
+    const openEnvelopeBtn = document.getElementById('openEnvelopeBtn');
+
+    function openEnvelope() {
+      envelopeOverlay.classList.add('opened');
+      burstCelebration(window.innerWidth / 2, window.innerHeight / 2, 36);
+    }
+
+    openEnvelopeBtn.addEventListener('click', openEnvelope);
+
+    // 2. 领证吉日实时倒计时 / 相守计时 (2026-12-17 00:00:00 +08:00)
+    const targetTime = new Date('2026-12-17T00:00:00+08:00').getTime();
+    const targetEnd = new Date('2026-12-17T23:59:59+08:00').getTime();
+    const cdLabel = document.getElementById('countdownLabel');
+    const cdDays = document.getElementById('cdDays');
+    const cdHours = document.getElementById('cdHours');
+    const cdMins = document.getElementById('cdMins');
+    const cdSecs = document.getElementById('cdSecs');
+
+    function pad(n) {
+      return String(n).padStart(2, '0');
+    }
+
+    function updateCountdown() {
+      const now = Date.now();
+      let diff;
+      if (now < targetTime) {
+        cdLabel.textContent = '距离领证吉日（2026年12月17日）还有';
+        diff = targetTime - now;
+      } else if (now <= targetEnd) {
+        cdLabel.textContent = '今日良辰吉日 · 曹玺 ♥ 关盈鑫 正式领证啦！';
+        diff = now - targetTime;
+      } else {
+        cdLabel.textContent = '2026.12.17 持证上岗 · 已合法相守';
+        diff = now - targetTime;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diff / (1000 * 60)) % 60);
+      const secs = Math.floor((diff / 1000) % 60);
+
+      cdDays.textContent = pad(days);
+      cdHours.textContent = pad(hours);
+      cdMins.textContent = pad(mins);
+      cdSecs.textContent = pad(secs);
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // 3. 结婚证红本本翻转交互
+    const certWrapper = document.getElementById('certWrapper');
+    function toggleCert() {
+      certWrapper.classList.toggle('flipped');
+      if (certWrapper.classList.contains('flipped')) {
+        const rect = certWrapper.getBoundingClientRect();
+        burstCelebration(rect.left + rect.width / 2, rect.top + rect.height / 2, 22);
+      }
+    }
+    certWrapper.addEventListener('click', toggleCert);
+    certWrapper.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        toggleCert();
+      }
+    });
+
+    // 4. 图片放大灯箱
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxClose = document.getElementById('lightboxClose');
+
+    document.querySelectorAll('[data-lightbox]').forEach((el) => {
+      el.addEventListener('click', () => {
+        lightboxImg.src = el.getAttribute('data-lightbox');
+        lightbox.classList.add('active');
+      });
+    });
+
+    function closeLightbox() {
+      lightbox.classList.remove('active');
+    }
+
+    lightboxClose.addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+
+    // 5. 亲友祝福与囍气点赞
+    const STORAGE_KEY_WISHES = 'wedding_wishes_cx_gyx_20261217';
+    const STORAGE_KEY_CHEER = 'wedding_cheer_cx_gyx_20261217';
+
+    const defaultWishes = [
+      { author: '挚友', text: '恭喜曹玺和关盈鑫喜结良缘！红底证件照太配啦，百年好合！', time: '12月17日' },
+      { author: '家人', text: '喜乐有分享，共度日月长，愿你们岁岁年年平安顺遂、恩爱如初。', time: '12月17日' },
+      { author: '闺蜜团', text: '太甜啦！正式持证上岗，新婚快乐，永远像今天一样笑得这么灿烂！', time: '12月17日' }
+    ];
+
+    let wishes = [];
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY_WISHES) || 'null');
+      wishes = Array.isArray(saved) && saved.length ? saved : defaultWishes;
+    } catch {
+      wishes = defaultWishes;
+    }
+
+    let cheerCount = Number(localStorage.getItem(STORAGE_KEY_CHEER) || 1314);
+    const cheerCountEl = document.getElementById('cheerCount');
+    const cheerBtn = document.getElementById('cheerBtn');
+    const wishListEl = document.getElementById('wishList');
+    const wishForm = document.getElementById('wishForm');
+    const wishNameEl = document.getElementById('wishName');
+    const wishContentEl = document.getElementById('wishContent');
+
+    cheerCountEl.textContent = cheerCount;
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, (m) => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+      }[m]));
+    }
+
+    function renderWishes() {
+      wishListEl.innerHTML = wishes.map((item) => `
+        <div class="wish-item">
+          <div class="wish-item-head">
+            <span class="wish-author">${escapeHtml(item.author)}</span>
+            <span class="wish-time">${escapeHtml(item.time)}</span>
+          </div>
+          <div class="wish-text">${escapeHtml(item.text)}</div>
+        </div>
+      `).join('');
+    }
+    renderWishes();
+
+    cheerBtn.addEventListener('click', (e) => {
+      cheerCount += 1;
+      cheerCountEl.textContent = cheerCount;
+      try { localStorage.setItem(STORAGE_KEY_CHEER, String(cheerCount)); } catch {}
+      burstCelebration(e.clientX || window.innerWidth / 2, e.clientY || window.innerHeight / 2, 24);
+    });
+
+    document.getElementById('quickTags').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-wish]');
+      if (!btn) return;
+      wishContentEl.value = btn.getAttribute('data-wish');
+      wishContentEl.focus();
+    });
+
+    wishForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const text = wishContentEl.value.trim();
+      if (!text) return;
+      const author = wishNameEl.value.trim() || '亲友';
+      const now = new Date();
+      const time = `${now.getMonth() + 1}月${now.getDate()}日 ${pad(now.getHours())}:${pad(now.getMinutes())}`;
+      wishes.unshift({ author, text, time });
+      try { localStorage.setItem(STORAGE_KEY_WISHES, JSON.stringify(wishes.slice(0, 30))); } catch {}
+      wishContentEl.value = '';
+      renderWishes();
+      const rect = wishForm.getBoundingClientRect();
+      burstCelebration(rect.left + rect.width / 2, rect.top, 26);
+    });
+
+    // 6. 滚动渐入动画
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+    // 7. 喜气金粉与花瓣飘落 + 点击礼花特效
+    const canvas = document.getElementById('petal-canvas');
+    const ctx = canvas.getContext('2d');
+    let petalsEnabled = true;
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+
+    const ambientParticles = Array.from({ length: 24 }, () => ({
+      x: Math.random() * window.innerWidth,
+      y: Math.random() * window.innerHeight,
+      size: 3 + Math.random() * 5,
+      speedY: 0.45 + Math.random() * 0.85,
+      speedX: (Math.random() - 0.5) * 0.5,
+      angle: Math.random() * Math.PI * 2,
+      spin: (Math.random() - 0.5) * 0.03,
+      color: Math.random() > 0.45 ? 'rgba(240, 215, 153, 0.72)' : 'rgba(214, 52, 58, 0.65)'
+    }));
+
+    const burstParticles = [];
+
+    function burstCelebration(x, y, count = 24) {
+      const colors = ['#f4da95', '#d4af63', '#e03a3e', '#fff2cc', '#ff8589'];
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.35;
+        const speed = 2.2 + Math.random() * 4.5;
+        burstParticles.push({
+          x,
+          y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 1.4,
+          size: 3 + Math.random() * 4,
+          life: 1,
+          decay: 0.016 + Math.random() * 0.014,
+          color: colors[Math.floor(Math.random() * colors.length)]
+        });
+      }
+    }
+
+    function animateCanvas() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      if (petalsEnabled) {
+        ambientParticles.forEach((p) => {
+          p.y += p.speedY;
+          p.x += p.speedX + Math.sin(p.angle) * 0.25;
+          p.angle += p.spin;
+          if (p.y > canvas.height + 12) {
+            p.y = -12;
+            p.x = Math.random() * canvas.width;
+          }
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.angle);
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.ellipse(0, 0, p.size, p.size * 0.55, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        });
+      }
+
+      for (let i = burstParticles.length - 1; i >= 0; i--) {
+        const b = burstParticles[i];
+        b.x += b.vx;
+        b.y += b.vy;
+        b.vy += 0.09;
+        b.life -= b.decay;
+        if (b.life <= 0) {
+          burstParticles.splice(i, 1);
+          continue;
+        }
+        ctx.save();
+        ctx.globalAlpha = b.life;
+        ctx.fillStyle = b.color;
+        ctx.beginPath();
+        ctx.arc(b.x, b.y, b.size, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      requestAnimationFrame(animateCanvas);
+    }
+    animateCanvas();
+
+    // 悬浮按钮
+    const togglePetalsBtn = document.getElementById('togglePetalsBtn');
+    togglePetalsBtn.addEventListener('click', () => {
+      petalsEnabled = !petalsEnabled;
+      togglePetalsBtn.style.opacity = petalsEnabled ? '1' : '0.45';
+    });
+
+    document.getElementById('scrollTopBtn').addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  </script>
+</body>
+</html>
